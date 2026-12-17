@@ -106,30 +106,40 @@
   .burger { display: none; background: none; border: 0; color: var(--paper); font-size: 26px; cursor: pointer; }
 
   /* Hero */
-  .hero { position: relative; overflow: hidden; padding: 110px 0 120px; background:
+  .hero { position: relative; overflow: hidden; padding: 64px 0 0; background:
       radial-gradient(1000px 500px at 85% 10%, rgba(131,144,118,.45), transparent 60%),
       radial-gradient(700px 400px at 0% 100%, rgba(131,144,118,.25), transparent 60%),
       var(--ink); }
-  /* Rundbogen wie die Regale und Spiegel im Salon */
-  .hero-bild { position: absolute; right: 22px; bottom: -120px; width: 400px; height: 560px; object-fit: cover; border-radius: 200px 200px 0 0; border: 8px solid var(--sage); border-bottom: 0; }
-  .hero .wrap { position: relative; z-index: 1; }
-  .hero h1 { font-size: clamp(48px, 7.4vw, 104px); max-width: 720px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 450px; grid-template-rows: auto auto 1fr; column-gap: 40px; }
+  .hero h1, .hero .text { grid-column: 1; }
+  .hero h1 { font-size: clamp(76px, 10.4vw, 148px); line-height: .9; }
+  .hero h1 .eyebrow { display: block; font-family: "Inter", system-ui, sans-serif; font-size: 14px; line-height: 1.5; letter-spacing: .16em; margin-bottom: 18px; }
   .hero h1 em { font-style: normal; color: var(--sage-light); }
-  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--paper-2); max-width: 560px; margin: 26px 0 36px; }
-  .hero .note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 20px 0 0; font-size: 16px; font-weight: 600; }
-  .hero .note b { font-family: "Bebas Neue", Impact, sans-serif; font-size: 34px; font-weight: 400; line-height: 1; }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--paper-2); max-width: 560px; margin: 24px 0 28px; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
-  .proof { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 54px; color: var(--paper-2); font-size: 14px; }
-  .proof b { display: block; font-family: "Bebas Neue", Impact, sans-serif; font-size: 34px; color: var(--paper); font-weight: 400; letter-spacing: .03em; line-height: 1; }
+  /* Rundbögen wie die Regale und Spiegel im Salon: vorn das Ergebnis, dahinter der Salon */
+  .boegen { grid-column: 2; grid-row: 1 / 4; align-self: end; position: relative; height: 770px; }
+  .boegen img { position: absolute; bottom: 0; object-fit: cover; border: 8px solid var(--sage); border-bottom: 0; }
+  .boegen .hinten { right: 0; width: 360px; height: 770px; border-radius: 180px 175px 0 0; }
+  .boegen .vorn { left: 0; width: 260px; height: 390px; border-radius: 130px 125px 0 0; border-color: var(--paper); }
+  .proof { display: flex; flex-wrap: wrap; gap: 20px 18px; margin: 40px 0 48px; color: var(--paper-2); font-size: 14px; }
+  .proof b { display: block; font-family: "Bebas Neue", Impact, sans-serif; font-size: 36px; color: var(--paper); font-weight: 400; letter-spacing: .03em; line-height: 1.05; }
+  .proof .stars { font-family: "Inter", sans-serif; font-size: 14px; letter-spacing: 1px; vertical-align: 5px; }
   .stars { color: var(--sage-light); letter-spacing: 2px; }
 
   /* Strip */
-  .strip { background: var(--sage); color: var(--on-sage); }
-  .strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 40px; list-style: none; max-width: var(--max); margin: 0 auto; padding: 16px 22px; font-family: "Bebas Neue", Impact, sans-serif; font-size: 26px; letter-spacing: .06em; }
+  .strip { background: var(--sage); color: var(--on-sage); overflow: hidden; }
+  .strip ul { display: flex; width: max-content; list-style: none; margin: 0; padding: 16px 0; font-family: "Bebas Neue", Impact, sans-serif; font-size: 28px; line-height: 1.2; letter-spacing: .06em; white-space: nowrap; }
+  .strip li::after { content: "✦"; margin: 0 24px; font-size: 18px; vertical-align: 3px; }
+  /* Das Band wandert beim Scrollen mit. Es läuft nie von allein, deshalb braucht es keinen Pause-Knopf */
+  @supports (animation-timeline: scroll(root)) {
+    @media (prefers-reduced-motion: no-preference) { .strip ul { animation: band linear both; animation-timeline: scroll(root); animation-range: 0 1600px; } }
+  }
+  @keyframes band { to { transform: translateX(-900px); } }
 
   section { padding: 100px 0; }
   .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 50px; flex-wrap: wrap; }
-  .section-head h2 { font-size: clamp(46px, 7vw, 84px); }
+  .section-head h2 { font-size: clamp(50px, 7.4vw, 96px); }
   .section-head p:not(.eyebrow) { max-width: 420px; color: var(--muted); margin: 0; }
 
   /* Services */
@@ -183,8 +193,13 @@
   .ladies li span { color: var(--paper); }
 
   /* Gallery */
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .gallery img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; grid-auto-flow: dense; gap: 14px; }
+  .gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--radius); }
+  .gallery .gross { grid-area: span 2 / span 2; }
+  .gallery .hoch { grid-row: span 2; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .gallery figcaption { position: absolute; left: 12px; bottom: 12px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .gallery figure:hover img { transform: scale(1.04); } }
   .gallery-cta { margin-top: 30px; text-align: center; }
 
   /* Reviews */
@@ -236,8 +251,11 @@
   .mobile-bar a { flex: 1; text-align: center; text-decoration: none; font-weight: 700; font-size: 14px; padding: 13px 6px; border-radius: 12px; }
   .mobile-bar a.primary { background: var(--sage); color: var(--on-sage); flex: 1.4; }
 
-  @media (max-width: 1240px) {
-    .hero-bild { position: static; display: block; width: 100%; height: 300px; margin-top: 22px; border: 0; border-radius: var(--radius); }
+  @media (max-width: 1140px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 28px; }
+    .boegen { height: 520px; }
+    .boegen .hinten { width: 250px; height: 520px; }
+    .boegen .vorn { width: 180px; height: 260px; }
   }
   @media (max-width: 900px) {
     .js .nav ul, .nav .btn { display: none; }
@@ -246,21 +264,30 @@
     html:not(.js) .nav ul { flex-wrap: wrap; width: 100%; gap: 10px 22px; }
     .burger { display: block; }
     .js .nav.open ul { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--ink); padding: 24px 22px; gap: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .hero { padding: 26px 0 60px; }
-    .hero .eyebrow { letter-spacing: .12em; margin-bottom: 10px; }
-    .hero .note { margin-top: 12px; }
-    .hero-bild { height: 190px; margin-top: 16px; }
+    .hero { padding: 26px 0 0; }
+    .hero .wrap { display: block; }
+    .hero h1 { font-size: clamp(60px, 20.5vw, 124px); }
+    .hero h1 .eyebrow { font-size: clamp(11px, 3.1vw, 14px); letter-spacing: .03em; margin-bottom: 10px; }
+    .boegen { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: end; height: auto; margin-top: 22px; }
+    .boegen img { position: static; border-width: 5px; border-bottom: 0; }
+    .boegen .vorn { width: 100%; height: clamp(215px, 42vw, 360px); border-radius: 999px 999px 0 0; }
+    .boegen .hinten { width: 100%; height: clamp(170px, 34vw, 300px); border-radius: 999px 999px 0 0; }
+    .hero .text { border-top: 5px solid var(--sage); padding-top: 4px; }
     .hero p.lead { margin: 18px 0 22px; }
+    .proof { margin: 30px 0 36px; }
     section { padding: 72px 0; }
     .ladies .wrap > ul, .menu .items, .about, .ladies .wrap, .jobs-grid, .visit { grid-template-columns: 1fr; }
     .about { gap: 40px; }
-    .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .strip ul { font-size: 20px; gap: 2px 22px; padding: 12px 22px; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 43vw; gap: 10px; }
+    .gallery .nur-breit { display: none; }
+    .strip ul { font-size: 22px; padding: 12px 0; }
+    .strip li::after { margin: 0 16px; font-size: 14px; }
     .quotes { grid-template-columns: 1fr; }
     .rating-box { grid-template-columns: 1fr; gap: 20px; padding: 34px 28px; text-align: left; }
     .rating-box .big { font-size: 90px; }
     .mobile-bar { display: flex; }
-    .usps { grid-template-columns: 1fr; }
+    .usps { gap: 10px; }
+    .usp { padding: 16px; }
   }
 </style>
 </head>
@@ -277,7 +304,7 @@
       <li><a href="#leistungen">Preise</a></li>
       <li><a href="#damen">Damen</a></li>
       <li><a href="#ueber-uns">Über uns</a></li>
-            <li><a href="#jobs">Jobs</a></li>
+      <li><a href="#jobs">Jobs</a></li>
       <li><a href="#anfahrt">Anfahrt</a></li>
     </ul>
     <a class="btn btn-sage" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Termin buchen</a>
@@ -289,25 +316,29 @@
 
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">R-Cut'z im Forum Krefeld</p>
-      <h1 class="display">Friseur für Damen &amp; Herren.<br><em>Mitten in Krefeld.</em></h1>
-      <p class="note"><b>5,0</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>bei Google · 24 Rezensionen</span></p>
-      <picture><source media="(max-width: 900px)" srcset="bilder/r-cutz-krefeld-blonde-wellen-klein.webp" width="720" height="400"><img src="bilder/r-cutz-krefeld-blonde-wellen.webp" alt="Blonde Strähnen in weichen Wellen, Arbeit aus dem Salon" width="800" height="800" class="hero-bild" fetchpriority="high"></picture>
-      <p class="lead">Schnitt, Farbe und Balayage für Damen. Haarschnitt, Fade und Bart für Herren. Direkt im Forum an der Friedrichstraße.</p>
-      <div class="ctas">
-        <a class="btn btn-sage" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Online Termin buchen →</a>
-        <a class="btn btn-ghost" href="#leistungen">Preise ansehen</a>
+      <h1 class="display"><span class="eyebrow">Damen- &amp; Herrenfriseur im Forum Krefeld</span> Fresh Cuts.<br><em>Mitten</em> in<br>Krefeld.</h1>
+      <div class="boegen">
+        <img src="bilder/r-cutz-krefeld-produktregal.webp" alt="Beleuchtetes Produktregal im Salon mit dem Logo von R-Cut'z" width="622" height="800" class="hinten">
+        <img src="bilder/r-cutz-krefeld-blonde-wellen.webp" alt="Blonde Strähnen in weichen Wellen, Arbeit aus dem Salon" width="800" height="800" class="vorn" fetchpriority="high">
       </div>
-      <div class="proof">
-        <div><b data-preis="Damen Haarschnitte &amp; Styling / Haarschnitt kurz">ab 32 €</b>Damen: Haarschnitt kurz</div>
-        <div><b data-preis="Herren Haare &amp; Bart / Schneiden &amp; Stylen">22 €</b>Herren: Schneiden &amp; Stylen</div>
-        <div><b>Mo–Sa</b><span data-heute>ab 9 Uhr geöffnet</span></div>
+      <div class="text">
+        <p class="lead">Schnitt, Farbe und Balayage für Damen. Haarschnitt, Fade und Bart für Herren. Den genauen Preis kennst du, bevor wir anfangen.</p>
+        <div class="ctas">
+          <a class="btn btn-sage" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Online Termin buchen →</a>
+          <a class="btn btn-ghost" href="#leistungen">Preise ansehen</a>
+        </div>
+        <div class="proof">
+          <div><b>5,0 <span class="stars" aria-hidden="true">★★★★★</span></b>Google · 24 Rezensionen</div>
+          <div><b data-preis="Damen Haarschnitte &amp; Styling / Haarschnitt kurz">ab 32 €</b>Damenschnitt, kurz</div>
+          <div><b data-preis="Herren Haare &amp; Bart / Schneiden &amp; Stylen">22 €</b>Herrenschnitt</div>
+          <div><b>Mo–Sa</b><span data-heute>ab 9 Uhr geöffnet</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <div class="strip"><ul>
-    <li>Damenschnitt</li><li>Farbe</li><li>Balayage</li><li>Highlights</li><li>Skin Fade</li><li>Bart</li>
+    <li>Damenschnitt</li><li>Skin Fade</li><li>Farbe</li><li>Bart</li><li>Balayage</li><li>Rasur</li><li>Highlights</li><li>Styling</li><li>Dauerwelle</li><li>Augenbrauen</li><li>Waxing</li><li>Gesichtsbehandlung</li><li>Wimpern färben</li><li>Heißes Tuch</li>
   </ul></div>
 
   <section id="arbeiten">
@@ -315,19 +346,22 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Echte Ergebnisse</p>
-          <h2 class="display">Unsere Arbeiten</h2>
+          <h2 class="display">Unsere Arbeit.<br>Unser Salon.</h2>
         </div>
-        <p>Alles bei uns im Salon entstanden. Mehr davon findest du auf Instagram.</p>
+        <p>Farben, Schnitte und Fades, die bei uns entstanden sind. Und der Ort, an dem es passiert.</p>
       </div>
       <div class="gallery">
-        <img src="bilder/r-cutz-krefeld-haarfarbe-rot.webp" alt="Leuchtend rote Haarfarbe mit Wellen, von hinten" width="411" height="411" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-blond-glatt.webp" alt="Glatter blonder Schnitt in Schulterlänge" width="640" height="640" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-fade-nahaufnahme.webp" alt="Sauber verblendeter Fade in Nahaufnahme" width="446" height="446" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-haarfarbe-weinrot.webp" alt="Weinrote Haarfarbe mit glänzendem Verlauf" width="640" height="640" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-lange-wellen-schwarz.webp" alt="Lange schwarze Haare in lockeren Wellen" width="557" height="557" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-haarfarbe-violett.webp" alt="Violette Haarfarbe in Schulterlänge, von hinten" width="640" height="640" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-schnitt-schlaefe.webp" alt="Herrenschnitt: Feinarbeit an der Schläfe mit der Schere" width="640" height="640" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-blond-schulterlang.webp" alt="Schulterlange blonde Haare mit leichten Wellen" width="640" height="640" loading="lazy">
+        <figure class="gross"><img src="bilder/r-cutz-krefeld-haarfarbe-weinrot.webp" alt="Weinrote Haarfarbe mit glänzendem Verlauf" width="640" height="640" loading="lazy"><figcaption>Farbe: Weinrot</figcaption></figure>
+        <figure class="hoch"><img src="bilder/r-cutz-krefeld-salon-innen.webp" alt="Blick in den Salon R-Cut'z mit Empfang, grünen Wänden und Holzboden" width="720" height="800" loading="lazy"><figcaption>Unser Salon</figcaption></figure>
+        <figure><img src="bilder/r-cutz-krefeld-fade-nahaufnahme.webp" alt="Sauber verblendeter Fade in Nahaufnahme" width="446" height="446" loading="lazy"><figcaption>Fade</figcaption></figure>
+        <figure><img src="bilder/r-cutz-krefeld-blond-glatt.webp" alt="Glatter blonder Schnitt in Schulterlänge" width="640" height="640" loading="lazy"></figure>
+        <figure><img src="bilder/r-cutz-krefeld-schnitt-schlaefe.webp" alt="Herrenschnitt: Feinarbeit an der Schläfe mit der Schere" width="640" height="640" loading="lazy"><figcaption>Feinarbeit</figcaption></figure>
+        <figure><img src="bilder/r-cutz-krefeld-haarfarbe-violett.webp" alt="Violette Haarfarbe in Schulterlänge, von hinten" width="640" height="640" loading="lazy"><figcaption>Farbe: Violett</figcaption></figure>
+        <figure class="hoch"><img src="bilder/r-cutz-krefeld-lange-wellen-schwarz.webp" alt="Lange schwarze Haare in lockeren Wellen" width="557" height="557" loading="lazy"><figcaption>Lange Wellen</figcaption></figure>
+        <figure class="nur-breit"><img src="bilder/r-cutz-krefeld-lampen.webp" alt="Hängelampen und Spiegel im Salon" width="800" height="640" loading="lazy"></figure>
+        <figure><img src="bilder/r-cutz-krefeld-haarfarbe-rot.webp" alt="Leuchtend rote Haarfarbe mit Wellen, von hinten" width="411" height="411" loading="lazy"><figcaption>Farbe: Rot</figcaption></figure>
+        <figure class="nur-breit"><img src="bilder/r-cutz-krefeld-foehn.webp" alt="Föhn vor den Ledersesseln im Salon" width="800" height="640" loading="lazy"></figure>
+        <figure><img src="bilder/r-cutz-krefeld-blond-schulterlang.webp" alt="Schulterlange blonde Haare mit leichten Wellen" width="640" height="640" loading="lazy"></figure>
       </div>
       <div class="gallery-cta">
         <a class="btn btn-ghost" href="https://www.instagram.com/r_cutz_krefeld/" target="_blank" rel="noopener">Mehr auf Instagram: @r_cutz_krefeld</a>
@@ -410,7 +444,7 @@
     <div class="wrap">
       <div>
         <p class="eyebrow">Für Damen</p>
-        <h2 class="display">Deine Farbe.<br>Dein Schnitt.</h2>
+        <h2 class="display">Ladies,<br>wir sind für<br>euch da.</h2>
         <p>Bring gern ein Foto von deinem Wunschlook mit. Wir schauen uns dein Haar an, beraten dich ehrlich und nennen dir den genauen Preis, bevor wir anfangen.</p>
         <div class="ctas">
           <a class="btn btn-weiss" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Damentermin buchen →</a>
