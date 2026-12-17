@@ -85,6 +85,10 @@
   .btn-sage:hover { background: var(--sage-light); }
   .btn-ghost { border-color: rgba(255,255,255,.35); color: var(--paper); }
   .btn-ghost:hover { border-color: var(--paper); }
+  .btn-weiss { background: var(--paper); color: var(--ink); }
+  .btn-weiss:hover { background: var(--paper-2); }
+  .sprung { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--paper); color: var(--ink); padding: 12px 18px; border-radius: 8px; font-weight: 700; }
+  .sprung:focus { top: 12px; }
   .btn-dark { background: var(--ink); color: var(--paper); }
 
   /* Preview bar */
@@ -107,33 +111,32 @@
       radial-gradient(700px 400px at 0% 100%, rgba(131,144,118,.25), transparent 60%),
       var(--ink); }
   /* Rundbogen wie die Regale und Spiegel im Salon */
-  .hero-bild { position: absolute; right: max(40px, calc((100vw - var(--max)) / 2)); bottom: 0; width: 400px; height: 560px; object-fit: cover; border-radius: 200px 200px 0 0; border: 8px solid var(--sage); border-bottom: 0; }
+  .hero-bild { position: absolute; right: 22px; bottom: -120px; width: 400px; height: 560px; object-fit: cover; border-radius: 200px 200px 0 0; border: 8px solid var(--sage); border-bottom: 0; }
   .hero .wrap { position: relative; z-index: 1; }
-  .hero h1 { font-size: clamp(64px, 11vw, 148px); max-width: 900px; }
+  .hero h1 { font-size: clamp(48px, 7.4vw, 104px); max-width: 720px; }
   .hero h1 em { font-style: normal; color: var(--sage-light); }
   .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--paper-2); max-width: 560px; margin: 26px 0 36px; }
+  .hero .note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 20px 0 0; font-size: 16px; font-weight: 600; }
+  .hero .note b { font-family: "Bebas Neue", Impact, sans-serif; font-size: 34px; font-weight: 400; line-height: 1; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
   .proof { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 54px; color: var(--paper-2); font-size: 14px; }
   .proof b { display: block; font-family: "Bebas Neue", Impact, sans-serif; font-size: 34px; color: var(--paper); font-weight: 400; letter-spacing: .03em; line-height: 1; }
   .stars { color: var(--sage-light); letter-spacing: 2px; }
 
   /* Strip */
-  .strip { background: var(--sage); color: var(--on-sage); overflow: hidden; white-space: nowrap; }
-  .strip div { display: inline-block; padding: 16px 0; font-family: "Bebas Neue", Impact, sans-serif; font-size: 26px; letter-spacing: .06em; animation: run 30s linear infinite; }
-  .strip span { margin: 0 26px; }
-  @keyframes run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .strip div { animation: none; } }
+  .strip { background: var(--sage); color: var(--on-sage); }
+  .strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 40px; list-style: none; max-width: var(--max); margin: 0 auto; padding: 16px 22px; font-family: "Bebas Neue", Impact, sans-serif; font-size: 26px; letter-spacing: .06em; }
 
   section { padding: 100px 0; }
   .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 50px; flex-wrap: wrap; }
   .section-head h2 { font-size: clamp(46px, 7vw, 84px); }
-  .section-head p { max-width: 420px; color: var(--muted); margin: 0; }
+  .section-head p:not(.eyebrow) { max-width: 420px; color: var(--muted); margin: 0; }
 
   /* Services */
   .light { background: var(--paper); color: var(--ink); }
   .light .eyebrow { color: var(--sage-dark); }
   .rating-box .stars { color: var(--sage-dark); }
-  .light .section-head p { color: var(--muted-dark); }
+  .light .section-head p:not(.eyebrow) { color: var(--muted-dark); }
   .tabs { display: inline-flex; background: var(--paper-2); border-radius: 999px; padding: 5px; margin-bottom: 34px; }
   .tabs button { border: 0; background: none; padding: 11px 26px; border-radius: 999px; font: 700 14px "Inter", sans-serif; cursor: pointer; color: var(--muted-dark); }
   .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
@@ -168,15 +171,20 @@
   .ladies .eyebrow { color: var(--paper-2); }
   .ladies .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
   .ladies h2 { font-size: clamp(50px, 7vw, 96px); }
+  .paar { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .paar figure { margin: 0; position: relative; }
+  .paar img { width: 100%; height: auto; border-radius: var(--radius); }
+  .paar figcaption { position: absolute; left: 12px; top: 12px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+  .ladies .wrap > ul { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 0 60px; }
+  .ladies .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
   .ladies p { color: var(--paper-2); font-size: 17px; }
   .ladies ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .ladies li { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.25); padding: 14px 0; font-weight: 600; }
   .ladies li span { color: var(--paper); }
 
   /* Gallery */
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 14px; }
-  .gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
-  .gallery img:first-child { object-position: left; grid-row: span 2; grid-column: span 2; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .gallery img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
   .gallery-cta { margin-top: 30px; text-align: center; }
 
   /* Reviews */
@@ -188,8 +196,8 @@
 
   .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
   .quotes blockquote { margin: 0; background: var(--ink-2); border-radius: var(--radius); padding: 28px; }
-  .quotes .stars { font-size: 18px; }
   .quotes p { margin: 10px 0 0; color: var(--paper); }
+  .quotes p:first-child { margin-top: 0; }
   .quotes footer { border: 0; padding: 12px 0 0; color: var(--muted); font-size: 14px; }
   .quelle { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
 
@@ -209,6 +217,7 @@
   .hours { width: 100%; border-collapse: collapse; }
   .hours td { padding: 11px 0; border-bottom: 1px solid rgba(56,56,56,.1); }
   .hours td:last-child { text-align: right; font-weight: 600; }
+  .heute { font-weight: 700; color: var(--sage-dark) !important; }
   .hours tr.today td { color: var(--sage-dark); }
   .card p.addr { color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0 0 8px; }
   .card p { color: var(--muted-dark); margin: 0 0 14px; }
@@ -228,8 +237,7 @@
   .mobile-bar a.primary { background: var(--sage); color: var(--on-sage); flex: 1.4; }
 
   @media (max-width: 1240px) {
-    .hero { padding-bottom: 0; }
-    .hero-bild { position: static; display: block; margin: 60px auto 0; width: min(400px, calc(100% - 44px)); height: auto; aspect-ratio: 4/5; }
+    .hero-bild { position: static; display: block; width: 100%; height: 300px; margin-top: 22px; border: 0; border-radius: var(--radius); }
   }
   @media (max-width: 900px) {
     .js .nav ul, .nav .btn { display: none; }
@@ -238,11 +246,16 @@
     html:not(.js) .nav ul { flex-wrap: wrap; width: 100%; gap: 10px 22px; }
     .burger { display: block; }
     .js .nav.open ul { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--ink); padding: 24px 22px; gap: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .hero { padding-top: 70px; }
+    .hero { padding: 26px 0 60px; }
+    .hero .eyebrow { letter-spacing: .12em; margin-bottom: 10px; }
+    .hero .note { margin-top: 12px; }
+    .hero-bild { height: 190px; margin-top: 16px; }
+    .hero p.lead { margin: 18px 0 22px; }
     section { padding: 72px 0; }
-    .menu .items, .about, .ladies .wrap, .jobs-grid, .visit { grid-template-columns: 1fr; }
+    .ladies .wrap > ul, .menu .items, .about, .ladies .wrap, .jobs-grid, .visit { grid-template-columns: 1fr; }
     .about { gap: 40px; }
-    .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+    .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .strip ul { font-size: 20px; gap: 2px 22px; padding: 12px 22px; }
     .quotes { grid-template-columns: 1fr; }
     .rating-box { grid-template-columns: 1fr; gap: 20px; padding: 34px 28px; text-align: left; }
     .rating-box .big { font-size: 90px; }
@@ -252,6 +265,7 @@
 </style>
 </head>
 <body>
+<a class="sprung" href="#top">Zum Inhalt springen</a>
 
 <div class="preview">Vorschau – noch nicht die offizielle Website des Salons</div>
 
@@ -259,11 +273,11 @@
   <nav class="wrap nav" id="nav">
     <a href="#top" class="logo"><img src="logo/logo-quer-weiss.svg" alt="R-CUT'Z" width="220" height="42"></a>
     <ul id="menue">
-      <li><a href="#leistungen">Leistungen</a></li>
-      <li><a href="#ueber-uns">Über uns</a></li>
+      <li><a href="#arbeiten">Arbeiten</a></li>
+      <li><a href="#leistungen">Preise</a></li>
       <li><a href="#damen">Damen</a></li>
-      <li><a href="#galerie">Galerie</a></li>
-      <li><a href="#jobs">Jobs</a></li>
+      <li><a href="#ueber-uns">Über uns</a></li>
+            <li><a href="#jobs">Jobs</a></li>
       <li><a href="#anfahrt">Anfahrt</a></li>
     </ul>
     <a class="btn btn-sage" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Termin buchen</a>
@@ -271,30 +285,55 @@
   </nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Damen- &amp; Herrenfriseur · Forum Krefeld</p>
-      <h1 class="display">Fresh Cuts.<br><em>Mitten</em> in Krefeld.</h1>
-      <p class="lead">Haarschnitte für Damen und Herren, präzise Fades, Bart, Farbe und Balayage – direkt im Forum an der Friedrichstraße. Ehrliches Handwerk zu fairen Preisen.</p>
+      <p class="eyebrow">R-Cut'z im Forum Krefeld</p>
+      <h1 class="display">Friseur für Damen &amp; Herren.<br><em>Mitten in Krefeld.</em></h1>
+      <p class="note"><b>5,0</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>bei Google · 24 Rezensionen</span></p>
+      <picture><source media="(max-width: 900px)" srcset="bilder/r-cutz-krefeld-blonde-wellen-klein.webp" width="720" height="400"><img src="bilder/r-cutz-krefeld-blonde-wellen.webp" alt="Blonde Strähnen in weichen Wellen, Arbeit aus dem Salon" width="800" height="800" class="hero-bild" fetchpriority="high"></picture>
+      <p class="lead">Schnitt, Farbe und Balayage für Damen. Haarschnitt, Fade und Bart für Herren. Direkt im Forum an der Friedrichstraße.</p>
       <div class="ctas">
         <a class="btn btn-sage" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Online Termin buchen →</a>
         <a class="btn btn-ghost" href="#leistungen">Preise ansehen</a>
       </div>
       <div class="proof">
-        <div><b>5,0 <span class="stars">★★★★★</span></b>bei Google · 24 Rezensionen</div>
+        <div><b data-preis="Damen Haarschnitte &amp; Styling / Haarschnitt kurz">ab 32 €</b>Damen: Haarschnitt kurz</div>
         <div><b data-preis="Herren Haare &amp; Bart / Schneiden &amp; Stylen">22 €</b>Herren: Schneiden &amp; Stylen</div>
-        <div><b>Im Forum</b>Bus &amp; Bahn vor der Tür</div>
+        <div><b>Mo–Sa</b><span data-heute>ab 9 Uhr geöffnet</span></div>
       </div>
     </div>
-    <img src="bilder/r-cutz-krefeld-produktregal.webp" alt="Beleuchtetes Produktregal mit dem Logo von R-Cut'z" width="622" height="800" class="hero-bild" fetchpriority="high">
   </section>
 
-  <div class="strip" aria-hidden="true"><div>
-    <span>Skin Fade</span>✦<span>Bart &amp; Kontur</span>✦<span>Damenhaarschnitt</span>✦<span>Farbe</span>✦<span>Balayage</span>✦<span>Rasur</span>✦
-    <span>Skin Fade</span>✦<span>Bart &amp; Kontur</span>✦<span>Damenhaarschnitt</span>✦<span>Farbe</span>✦<span>Balayage</span>✦<span>Rasur</span>✦
-  </div></div>
+  <div class="strip"><ul>
+    <li>Damenschnitt</li><li>Farbe</li><li>Balayage</li><li>Highlights</li><li>Skin Fade</li><li>Bart</li>
+  </ul></div>
+
+  <section id="arbeiten">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Echte Ergebnisse</p>
+          <h2 class="display">Unsere Arbeiten</h2>
+        </div>
+        <p>Alles bei uns im Salon entstanden. Mehr davon findest du auf Instagram.</p>
+      </div>
+      <div class="gallery">
+        <img src="bilder/r-cutz-krefeld-haarfarbe-rot.webp" alt="Leuchtend rote Haarfarbe mit Wellen, von hinten" width="411" height="411" loading="lazy">
+        <img src="bilder/r-cutz-krefeld-blond-glatt.webp" alt="Glatter blonder Schnitt in Schulterlänge" width="640" height="640" loading="lazy">
+        <img src="bilder/r-cutz-krefeld-fade-nahaufnahme.webp" alt="Sauber verblendeter Fade in Nahaufnahme" width="446" height="446" loading="lazy">
+        <img src="bilder/r-cutz-krefeld-haarfarbe-weinrot.webp" alt="Weinrote Haarfarbe mit glänzendem Verlauf" width="640" height="640" loading="lazy">
+        <img src="bilder/r-cutz-krefeld-lange-wellen-schwarz.webp" alt="Lange schwarze Haare in lockeren Wellen" width="557" height="557" loading="lazy">
+        <img src="bilder/r-cutz-krefeld-haarfarbe-violett.webp" alt="Violette Haarfarbe in Schulterlänge, von hinten" width="640" height="640" loading="lazy">
+        <img src="bilder/r-cutz-krefeld-schnitt-schlaefe.webp" alt="Herrenschnitt: Feinarbeit an der Schläfe mit der Schere" width="640" height="640" loading="lazy">
+        <img src="bilder/r-cutz-krefeld-blond-schulterlang.webp" alt="Schulterlange blonde Haare mit leichten Wellen" width="640" height="640" loading="lazy">
+      </div>
+      <div class="gallery-cta">
+        <a class="btn btn-ghost" href="https://www.instagram.com/r_cutz_krefeld/" target="_blank" rel="noopener">Mehr auf Instagram: @r_cutz_krefeld</a>
+      </div>
+    </div>
+  </section>
 
   <section class="light" id="leistungen">
     <div class="wrap">
@@ -303,36 +342,15 @@
           <p class="eyebrow">Leistungen &amp; Preise</p>
           <h2 class="display">Was wir für<br>dich tun</h2>
         </div>
-        <p>Bei „ab“-Preisen kommt es auf Länge und Aufwand an. Den genauen Preis sagen wir dir vor dem Start.</p>
+        <p>„ab“ heißt: Der Preis hängt von Haarlänge, Haarmenge und Aufwand ab. Den genauen Preis sagen wir dir vor dem Start.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Preise">
-        <button type="button" role="tab" id="tab-herren" aria-controls="herren" aria-selected="true">Herren</button>
-        <button type="button" role="tab" id="tab-damen" aria-controls="damen-menu" aria-selected="false" tabindex="-1">Damen</button>
+        <button type="button" role="tab" id="tab-damen" aria-controls="damen-menu" aria-selected="true">Damen</button>
+        <button type="button" role="tab" id="tab-herren" aria-controls="herren" aria-selected="false" tabindex="-1">Herren</button>
       </div>
 
-      <div class="menu active" id="herren" role="tabpanel" aria-labelledby="tab-herren">
-        <h3>Herren: Haare &amp; Bart</h3>
-        <div class="items">
-          <div class="item"><h4>Schneiden &amp; Stylen</h4><span class="price" data-preis="Herren Haare &amp; Bart / Schneiden &amp; Stylen">22 €</span><p>ca. 30 Min.</p></div>
-          <div class="item"><h4>Bart- und Haarschnitt</h4><span class="price" data-preis="Herren Haare &amp; Bart / Bart- und Haarschnitt">32 €</span><p>ca. 45 Min.</p></div>
-          <div class="item"><h4>Waschen</h4><span class="price" data-preis="Herren Haare &amp; Bart / Waschen">5 €</span><p>ca. 10 Min.</p></div>
-          <div class="item"><h4>Styling</h4><span class="price" data-preis="Herren Haare &amp; Bart / Styling">5 €</span><p>ca. 15 Min.</p></div>
-          <div class="item"><h4>Rasur</h4><span class="price" data-preis="Herren Haare &amp; Bart / Rasur">ab 15 €</span><p>ca. 15 Min. · Aufpreis je nach Aufwand</p></div>
-          <div class="item"><h4>Bart färben</h4><span class="price" data-preis="Herren Haare &amp; Bart / Bart färben">20 €</span><p>ca. 15 Min.</p></div>
-          <div class="item"><h4>Paket 1</h4><span class="price" data-preis="Herren Haare &amp; Bart / Paket 1">60 €</span><p>ca. 70 Min. · Was enthalten ist, sagen wir dir gern am Telefon</p></div>
-        </div>
-        <h3>Herren: Kosmetik</h3>
-        <div class="items">
-          <div class="item"><h4>Waxing</h4><span class="price" data-preis="Kosmetik Herren / Waxing">ab 7 €</span><p>ca. 15 Min. · Aufpreis je nach Aufwand</p></div>
-          <div class="item"><h4>Gesichtsbehandlung: Peeling &amp; Gesichtsdampf</h4><span class="price" data-preis="Kosmetik Herren / Gesichtsbehandlung: Peeling &amp; Gesichtsdampf">20 €</span><p>ca. 30 Min.</p></div>
-          <div class="item"><h4>Gesichtsbehandlung: Maske</h4><span class="price" data-preis="Kosmetik Herren / Gesichtsbehandlung: Maske">10 €</span><p>ca. 15 Min.</p></div>
-          <div class="item"><h4>Heißes Tuch</h4><span class="price" data-preis="Kosmetik Herren / Heißes Tuch">5 €</span><p>ca. 10 Min.</p></div>
-          <div class="item"><h4>Augenbrauen zupfen</h4><span class="price" data-preis="Kosmetik Herren / Augenbrauen zupfen">8 €</span><p>ca. 15 Min.</p></div>
-        </div>
-      </div>
-
-      <div class="menu" id="damen-menu" role="tabpanel" aria-labelledby="tab-damen">
+      <div class="menu active" id="damen-menu" role="tabpanel" aria-labelledby="tab-damen">
         <h3>Damen: Schnitt &amp; Styling</h3>
         <div class="items">
           <div class="item"><h4>Haarschnitt kurz</h4><span class="price" data-preis="Damen Haarschnitte &amp; Styling / Haarschnitt kurz">ab 32 €</span><p>ca. 40 Min.</p></div>
@@ -361,27 +379,29 @@
         </div>
       </div>
 
+      <div class="menu" id="herren" role="tabpanel" aria-labelledby="tab-herren">
+        <h3>Herren: Haare &amp; Bart</h3>
+        <div class="items">
+          <div class="item"><h4>Schneiden &amp; Stylen</h4><span class="price" data-preis="Herren Haare &amp; Bart / Schneiden &amp; Stylen">22 €</span><p>ca. 30 Min.</p></div>
+          <div class="item"><h4>Bart- und Haarschnitt</h4><span class="price" data-preis="Herren Haare &amp; Bart / Bart- und Haarschnitt">32 €</span><p>ca. 45 Min.</p></div>
+          <div class="item"><h4>Waschen</h4><span class="price" data-preis="Herren Haare &amp; Bart / Waschen">5 €</span><p>ca. 10 Min.</p></div>
+          <div class="item"><h4>Styling</h4><span class="price" data-preis="Herren Haare &amp; Bart / Styling">5 €</span><p>ca. 15 Min.</p></div>
+          <div class="item"><h4>Rasur</h4><span class="price" data-preis="Herren Haare &amp; Bart / Rasur">ab 15 €</span><p>ca. 15 Min. · Aufpreis je nach Aufwand</p></div>
+          <div class="item"><h4>Bart färben</h4><span class="price" data-preis="Herren Haare &amp; Bart / Bart färben">20 €</span><p>ca. 15 Min.</p></div>
+        </div>
+        <h3>Herren: Kosmetik</h3>
+        <div class="items">
+          <div class="item"><h4>Waxing</h4><span class="price" data-preis="Kosmetik Herren / Waxing">ab 7 €</span><p>ca. 15 Min. · Aufpreis je nach Aufwand</p></div>
+          <div class="item"><h4>Gesichtsbehandlung: Peeling &amp; Gesichtsdampf</h4><span class="price" data-preis="Kosmetik Herren / Gesichtsbehandlung: Peeling &amp; Gesichtsdampf">20 €</span><p>ca. 30 Min.</p></div>
+          <div class="item"><h4>Gesichtsbehandlung: Maske</h4><span class="price" data-preis="Kosmetik Herren / Gesichtsbehandlung: Maske">10 €</span><p>ca. 15 Min.</p></div>
+          <div class="item"><h4>Heißes Tuch</h4><span class="price" data-preis="Kosmetik Herren / Heißes Tuch">5 €</span><p>ca. 10 Min.</p></div>
+          <div class="item"><h4>Augenbrauen zupfen</h4><span class="price" data-preis="Kosmetik Herren / Augenbrauen zupfen">8 €</span><p>ca. 15 Min.</p></div>
+        </div>
+      </div>
+
       <div class="services-cta">
         <a class="btn btn-dark" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Jetzt Termin sichern →</a>
         <small>Oder ruf uns an: <a href="tel:+4921516573304">02151 6573304</a></small>
-      </div>
-    </div>
-  </section>
-
-  <section id="ueber-uns">
-    <div class="wrap about">
-      <div class="portrait"><img src="bilder/r-cutz-krefeld-salon-innen.webp" alt="Blick in den Salon: grüne Wände, Holzboden, braune Ledersessel und Empfang" width="720" height="800" loading="lazy"></div>
-      <div>
-        <p class="eyebrow">Über uns</p>
-        <h2 class="display">Handwerk,<br>das man sieht.</h2>
-        <p>R-Cut'z steht für saubere Arbeit und ehrliche Beratung. Hinter dem Stuhl steht Inhaber Reza Koohi – Barber aus Leidenschaft, mit einem Auge fürs Detail und dem Anspruch, dass jeder Kunde mit einem besseren Gefühl rausgeht, als er reingekommen ist.</p>
-        <p>Unser Salon liegt mitten im Forum Krefeld: perfekt für einen frischen Schnitt zwischen Einkauf, Arbeit und Feierabend. Wir arbeiten mit Produkten von Nouvital und Renata França.</p>
-        <div class="usps">
-          <div class="usp"><b>Präzision</b><span>Fades und Konturen, die auch nach zwei Wochen noch gut aussehen.</span></div>
-          <div class="usp"><b>Faire Preise</b><span>Herrenschnitt mit Styling für <span data-preis="Herren Haare &amp; Bart / Schneiden &amp; Stylen">22 €</span>.</span></div>
-          <div class="usp"><b>Zentral</b><span>Im Forum, Friedrichstraße 15. Bus und Bahn halten direkt davor.</span></div>
-          <div class="usp"><b>Online buchen</b><span>Termin rund um die Uhr über Treatwell.</span></div>
-        </div>
       </div>
     </div>
   </section>
@@ -390,57 +410,64 @@
     <div class="wrap">
       <div>
         <p class="eyebrow">Für Damen</p>
-        <h2 class="display">Ladies,<br>wir sind für euch da.</h2>
-        <p>Schnitte von kurz bis lang, Dauerwelle, Farbe, Highlights und Balayage. Wir beraten dich vorher und nennen dir den genauen Preis, bevor wir anfangen.</p>
-        <a class="btn btn-sage" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Damentermin buchen →</a>
+        <h2 class="display">Deine Farbe.<br>Dein Schnitt.</h2>
+        <p>Bring gern ein Foto von deinem Wunschlook mit. Wir schauen uns dein Haar an, beraten dich ehrlich und nennen dir den genauen Preis, bevor wir anfangen.</p>
+        <div class="ctas">
+          <a class="btn btn-weiss" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Damentermin buchen →</a>
+          <a href="#leistungen" data-tab="tab-damen">Alle Damenpreise</a>
+        </div>
+      </div>
+      <div class="paar">
+        <figure><img src="bilder/r-cutz-krefeld-straehnen-vorher.webp" alt="Vorher: lange blonde Haare, glatt" width="640" height="640" loading="lazy"><figcaption>Vorher</figcaption></figure>
+        <figure><img src="bilder/r-cutz-krefeld-straehnen-nachher.webp" alt="Nachher: blonde Haare mit hellen Strähnen und Wellen" width="640" height="640" loading="lazy"><figcaption>Nachher</figcaption></figure>
       </div>
       <ul>
         <li>Haarschnitt kurz <span data-preis="Damen Haarschnitte &amp; Styling / Haarschnitt kurz">ab 32 €</span></li>
-        <li>Haarschnitt mittel <span data-preis="Damen Haarschnitte &amp; Styling / Haarschnitt mittel">ab 38 €</span></li>
         <li>Haarschnitt lang <span data-preis="Damen Haarschnitte &amp; Styling / Haarschnitt lang">ab 45 €</span></li>
         <li>Ansatzfarbe <span data-preis="Damen Coloration / Ansatzfarbe">ab 35 €</span></li>
-        <li>Balayage <span data-preis="Damen Coloration / Balayage">ab 159 €</span></li>
+        <li>Farbe komplett <span data-preis="Damen Coloration / Farbe komplett kurz">ab 55 €</span></li>
+        <li>Highlights Oberkopf <span data-preis="Damen Coloration / Highlights Oberkopf">ab 55 €</span></li>
+        <li>Balayage, ca. 2 Stunden <span data-preis="Damen Coloration / Balayage">ab 159 €</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="galerie">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Galerie</p>
-          <h2 class="display">Unser Salon</h2>
+  <section id="ueber-uns">
+    <div class="wrap about">
+      <div class="portrait"><img src="bilder/r-cutz-krefeld-vor-dem-salon.webp" alt="Mann mit Hut am Eingang des Salons R-Cut'z unter dem leuchtenden Schild" width="800" height="1000" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Über uns</p>
+        <h2 class="display">Handwerk,<br>das man sieht.</h2>
+        <p>R-Cut'z ist der Salon von Reza Koohi. Wir hören zu, beraten ehrlich und nehmen uns Zeit, damit du mit einem besseren Gefühl rausgehst, als du reingekommen bist.</p>
+        <p>Unser Salon liegt mitten im Forum Krefeld: perfekt für einen frischen Schnitt zwischen Einkauf, Arbeit und Feierabend. Wir arbeiten mit Produkten von Nouvital und Renata França.</p>
+        <div class="usps">
+          <div class="usp"><b>Für beide</b><span>Schnitt, Farbe und Styling für Damen, Schnitt und Bart für Herren.</span></div>
+          <div class="usp"><b>Klare Preise</b><span>Unsere Preise stehen online, den Endpreis kennst du vor dem Start.</span></div>
+          <div class="usp"><b>Zentral</b><span>Im Forum, Friedrichstraße 15. Bus und Bahn halten direkt davor.</span></div>
+          <div class="usp"><b>Online buchen</b><span>Termin rund um die Uhr über Treatwell.</span></div>
         </div>
-        <p>Schnitte, Farben und Neues aus dem Salon zeigen wir dir auf Instagram.</p>
-      </div>
-      <div class="gallery">
-        <img src="bilder/r-cutz-krefeld-salon-im-forum.webp" alt="Der Salon R-Cut'z mit Glasfront im Forum Krefeld" width="724" height="524" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-lampen.webp" alt="Glaslampen und Frisierplatz im Salon" width="800" height="640" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-foehn.webp" alt="Föhn vor einem braunen Ledersessel" width="800" height="640" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-kaffee.webp" alt="Kaffeetasse auf dem Tresen" width="800" height="640" loading="lazy">
-        <img src="bilder/r-cutz-krefeld-kaktus.webp" alt="Kaktus vor den Frisierplätzen" width="800" height="640" loading="lazy">
-      </div>
-      <div class="gallery-cta">
-        <a class="btn btn-ghost" href="https://www.instagram.com/r_cutz_krefeld/" target="_blank" rel="noopener">@r_cutz_krefeld auf Instagram folgen</a>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section id="bewertungen" style="padding-top:0">
     <div class="wrap">
       <div class="rating-box">
         <div class="big">5,0</div>
         <div>
-          <div class="stars">★★★★★</div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
           <h3>Danke für eure Bewertungen!</h3>
-          <p>5,0 von 5 Sternen bei Google, 24 Rezensionen (Stand 17.12.2026).</p>
+          <p>5,0 von 5 Sternen bei Google, 24 Rezensionen (Stand 17.12.2026). Wir prüfen nicht, ob Google-Rezensionen von echten Kund:innen stammen.</p>
         </div>
         <a class="btn btn-dark" href="https://search.google.com/local/writereview?placeid=ChIJVbbjGR2luEcR62Kwx6pucFw" target="_blank" rel="noopener">Bei Google bewerten</a>
       </div>
       <div class="quotes">
-        <blockquote><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><p>„Er schneidet die Haare wirklich genau so, wie ich es mir vorstelle, und nimmt sich Zeit für seine Arbeit.“</p><footer>Herrenhaarschnitt, Treatwell</footer></blockquote>
-        <blockquote><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><p>„Ich habe mich sehr gut aufgehoben gefühlt und das Preis-/Leistungsverhältnis extrem gut.“</p><footer>Herrenhaarschnitt, Treatwell</footer></blockquote>
-        <blockquote><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><p>„Ein schöner Ort, die Atmosphäre ist entspannt und sauber.“</p><footer>Herrenhaarschnitt, Treatwell</footer></blockquote>
+        <blockquote><p>„War super, gerne wieder! Genau die Farbe bekommen die ich mir gewünscht habe“</p><footer>Damen: Komplettfarbe, Treatwell</footer></blockquote>
+        <blockquote><p>„Super Ergebnis! Ich freue mich schon aufs nächste Mal!“</p><footer>Damen: Dauerwelle, Treatwell</footer></blockquote>
+        <blockquote><p>„ein richtig schöner Laden. Sauber Modern mit richtig netten Mitarbeitern. Super Service“</p><footer>Damen: Haarschnitt, Treatwell</footer></blockquote>
+        <blockquote><p>„Er schneidet die Haare wirklich genau so, wie ich es mir vorstelle, und nimmt sich Zeit für seine Arbeit.“</p><footer>Herren: Haarschnitt, Treatwell</footer></blockquote>
+        <blockquote><p>„Dieser Laden ist echt super! Ich bin total zufrieden, die Stimmung ist super und das Ergebnis perfekt.“</p><footer>Herren: Bart, Treatwell</footer></blockquote>
+        <blockquote><p>„Ich habe mich sehr gut aufgehoben gefühlt und das Preis-/Leistungsverhältnis extrem gut.“</p><footer>Herren: Haarschnitt, Treatwell</footer></blockquote>
       </div>
       <p class="quelle">Auswahl aus <a href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">31 Bewertungen bei Treatwell</a>, Durchschnitt 4,8 von 5 (Stand 17.12.2026). Treatwell kennzeichnet sie als verifizierte Bewertungen.</p>
     </div>
@@ -453,28 +480,29 @@
           <p class="eyebrow">Karriere</p>
           <h2 class="display">Wir suchen<br>Verstärkung</h2>
         </div>
-        <p>Du liebst Haare und willst in einem kleinen, starken Team mitten in Krefeld arbeiten? Ruf an oder komm im Salon vorbei, ganz ohne Anschreiben.</p>
+        <p>Ohne Anschreiben: Ein paar Sätze zu dir und Fotos deiner Arbeiten reichen. Schreib uns auf Instagram, wann es dir passt, ruf an oder komm vorbei.</p>
       </div>
       <div class="jobs-grid">
         <div class="job">
           <span class="badge">Vollzeit</span>
           <h3>Friseur:in (m/w/d)</h3>
           <ul>
-            <li>Du baust unseren Damenbereich mit auf</li>
-            <li>Schnitt, Farbe und Styling für Damen und Herren</li>
+            <li>Du verstärkst unser Team, Schwerpunkt Damen: Schnitt, Farbe, Balayage</li>
+            <li>Herrenschnitte sind ein Plus, kein Muss</li>
             <li>Zentrale Lage im Forum, kleines Team</li>
+            <li>Gehalt und Arbeitszeiten klären wir offen im ersten Gespräch</li>
           </ul>
-          <a class="btn btn-sage" href="tel:+4921516573304">Anrufen und bewerben</a>
+          <div class="ctas" style="display:flex;flex-wrap:wrap;gap:0 12px"><a class="btn btn-sage" href="https://www.instagram.com/r_cutz_krefeld/" target="_blank" rel="noopener">Auf Instagram schreiben</a><a class="btn btn-ghost" href="tel:+4921516573304">Anrufen</a></div>
         </div>
         <div class="job">
           <span class="badge">Teilzeit / Minijob</span>
           <h3>Friseur:in (m/w/d)</h3>
           <ul>
-            <li>Arbeitszeiten besprechen wir mit dir persönlich</li>
+            <li>Arbeitszeiten und Stundenlohn klären wir offen im ersten Gespräch</li>
             <li>Ideal nach der Elternzeit oder als Zweitjob</li>
             <li>Bus und Bahn direkt am Forum</li>
           </ul>
-          <a class="btn btn-sage" href="tel:+4921516573304">Anrufen und bewerben</a>
+          <div class="ctas" style="display:flex;flex-wrap:wrap;gap:0 12px"><a class="btn btn-sage" href="https://www.instagram.com/r_cutz_krefeld/" target="_blank" rel="noopener">Auf Instagram schreiben</a><a class="btn btn-ghost" href="tel:+4921516573304">Anrufen</a></div>
         </div>
       </div>
     </div>
@@ -491,6 +519,7 @@
       <div class="visit">
         <div class="card">
           <h3>Öffnungszeiten</h3>
+          <p class="heute" data-heute hidden></p>
           <table class="hours" id="hours">
             <tr data-d="1"><td>Montag</td><td>09:00 – 18:30</td></tr>
             <tr data-d="2"><td>Dienstag</td><td>09:00 – 18:30</td></tr>
@@ -504,9 +533,10 @@
         <div class="card">
           <h3>So findest du uns</h3>
           <p class="addr">R-Cut'z<br>Friedrichstraße 15 · im Forum<br>47798 Krefeld</p>
+          <p>Du erkennst uns an der gebogenen Glasfront und dem leuchtenden Logo, direkt neben einem Aufzug.</p>
           <p>Haltestelle „Krefeld Friedrichstraße“ direkt am Forum. 184 kostenpflichtige Parkplätze im Gebäude.</p>
           <p>Telefon: <a href="tel:+4921516573304"><b>02151 6573304</b></a></p>
-          <a class="map" href="https://www.google.com/maps?cid=6660945528654684907" target="_blank" rel="noopener"><img src="bilder/r-cutz-krefeld-eingang.webp" alt="Eingang mit dem Schriftzug R-Cut'z, Damen- und Herrenfriseur" width="896" height="497" loading="lazy"><b>📍 Route planen</b></a>
+          <a class="map" href="https://www.google.com/maps?cid=6660945528654684907" target="_blank" rel="noopener"><img src="bilder/r-cutz-krefeld-salon-im-forum.webp" alt="Gebogene Glasfront des Salons R-Cut'z mit leuchtendem Logo im Forum Krefeld" width="724" height="524" loading="lazy"><b><span aria-hidden="true">📍</span> Route planen</b></a>
         </div>
       </div>
     </div>
@@ -530,9 +560,9 @@
 </footer>
 
 <div class="mobile-bar">
-  <a href="tel:+4921516573304">📞 Anrufen</a>
+  <a href="tel:+4921516573304"><span aria-hidden="true">📞</span> Anrufen</a>
   <a class="primary" href="https://www.treatwell.de/ort/r-cutz-krefeld/" target="_blank" rel="noopener">Termin buchen</a>
-  <a href="#anfahrt">📍 Route</a>
+  <a href="https://www.google.com/maps?cid=6660945528654684907" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> Route</a>
 </div>
 
 <script>
@@ -555,13 +585,29 @@
     });
   });
 
+  document.querySelectorAll('[data-tab]').forEach(function (a) {
+    a.addEventListener('click', function () { zeige(document.getElementById(a.dataset.tab)); });
+  });
+
   var nav = document.getElementById('nav'), burger = document.querySelector('.burger');
   function menue(offen) { nav.classList.toggle('open', offen); burger.setAttribute('aria-expanded', offen); }
   burger.addEventListener('click', function () { menue(!nav.classList.contains('open')); });
   nav.querySelectorAll('ul a').forEach(function (a) { a.addEventListener('click', function () { menue(false); }); });
 
-  var today = document.querySelector('#hours tr[data-d="' + new Date().getDay() + '"]');
-  if (today) today.classList.add('today');
+  function heuteText(zeit, minuten) {
+    if (!zeit) return 'Heute geschlossen';
+    var inMinuten = function (s) { var p = s.split(':'); return p[0] * 60 + +p[1]; };
+    if (minuten < inMinuten(zeit[0])) return 'Heute regulär ab ' + zeit[0] + ' Uhr';
+    if (minuten < inMinuten(zeit[1])) return 'Heute regulär bis ' + zeit[1] + ' Uhr';
+    return 'Für heute geschlossen';
+  }
+  var jetzt = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+  var today = document.querySelector('#hours tr[data-d="' + jetzt.getDay() + '"]');
+  today.classList.add('today');
+  document.querySelectorAll('[data-heute]').forEach(function (el) {
+    el.textContent = heuteText(today.cells[1].textContent.match(/\d\d:\d\d/g), jetzt.getHours() * 60 + jetzt.getMinutes());
+    el.hidden = false;
+  });
 </script>
 </body>
 </html>
